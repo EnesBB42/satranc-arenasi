@@ -897,7 +897,42 @@
   }
   return false;
 }
-
+function getAllLegalMovesForColor(color, currentBoard) {
+  const legal = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const piece = currentBoard[r][c];
+      if (piece && piece[0] === color) {
+        const moves = getValidMoves(r, c, currentBoard).filter(m => {
+          const copy = currentBoard.map(row => [...row]);
+          copy[m.r][m.c] = copy[r][c];
+          copy[r][c] = '';
+          return !isKingInCheck(copy, color);
+        });
+        moves.forEach(m => legal.push({ fromR: r, fromC: c, toR: m.r, toC: m.c }));
+      }
+    }
+  }
+  return legal;
+}
+function checkGameOver() {
+  if (gameOver) return true;
+  const legalMoves = getAllLegalMovesForColor(turn, board);
+  if (legalMoves.length === 0) {
+    gameOver = true;
+    const statusEl = document.getElementById('status') || document.getElementById('status-bar');
+    if (isKingInCheck(board, turn)) {
+      const winnerText = turn === 'w' ? 'Siyah' : 'Beyaz';
+      if (statusEl) statusEl.textContent = `Şah Mat! ${winnerText} kazandı.`;
+      alert(`Şah Mat! ${winnerText} kazandı.`);
+    } else {
+      if (statusEl) statusEl.textContent = 'Pat! Oyun berabere bitti.';
+      alert('Pat! Oyun berabere bitti.');
+    }
+    return true;
+  }
+  return false;
+}
         // Yapay Zeka (Bot) Mantığı
         function getAllMovesForColor(color, currentBoard) {
             let allMoves = [];
@@ -927,6 +962,7 @@
         }
 
         function makeBotMove() {
+            if (checkGameOver()) return;
             if (gameOver) return;
             const botColor = playerColor === 'w' ? 'b' : 'w';
             const allMoves = getAllMovesForColor(botColor, board);
