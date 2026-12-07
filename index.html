@@ -14,8 +14,7 @@
             --text: #f3f4f6;
             --light-sq: #ebecd0;
             --dark-sq: #739552;
-            --highlight: rgba(255, 255, 0, 0.5);
-            --valid-move: rgba(0, 0, 0, 0.2);
+            --valid-move: rgba(0, 0, 0, 0.22);
         }
 
         * {
@@ -35,10 +34,10 @@
             padding: 15px;
         }
 
-        /* Üst Navigasyon (Her Zaman En Üstte) */
+        /* Üst Navigasyon */
         header {
             width: 100%;
-            max-width: 800px;
+            max-width: 850px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -73,9 +72,7 @@
             color: white;
         }
 
-        .btn-nav {
-            background-color: var(--secondary);
-        }
+        .btn-nav { background-color: var(--secondary); }
         .btn-nav:hover { opacity: 0.9; }
 
         .btn-start {
@@ -86,6 +83,19 @@
             max-width: 300px;
         }
         .btn-start:hover { background-color: var(--accent-hover); transform: scale(1.03); }
+
+        .btn-review {
+            background-color: #f59e0b;
+            color: #111;
+            font-size: 1.1rem;
+            padding: 12px 24px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
 
         .btn-option {
             background-color: #3f3f5a;
@@ -100,7 +110,7 @@
         .screen {
             display: none;
             width: 100%;
-            max-width: 800px;
+            max-width: 850px;
             background: var(--card-bg);
             padding: 25px;
             border-radius: 12px;
@@ -112,15 +122,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
         }
 
-        /* Bilgi Sayfaları (Kurallar ve Taşlar) */
-        .info-content {
-            text-align: left;
-            line-height: 1.6;
-            width: 100%;
-        }
+        /* Bilgi Sayfaları */
+        .info-content { text-align: left; line-height: 1.6; width: 100%; }
         .info-content h2 { color: var(--accent); margin-bottom: 10px; }
         .info-content ul { padding-left: 20px; margin-bottom: 15px; }
         .info-content li { margin-bottom: 8px; }
@@ -133,11 +139,7 @@
             width: 100%;
             max-width: 320px;
         }
-        .radio-group {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
+        .radio-group { display: flex; gap: 10px; justify-content: center; }
         .radio-btn {
             flex: 1;
             background: #3f3f5a;
@@ -146,23 +148,51 @@
             cursor: pointer;
             border: 2px solid transparent;
         }
-        .radio-btn.selected {
+        .radio-btn.selected { border-color: var(--accent); background: #2e4a36; }
+
+        /* Süre Göstergesi (Satranç Saati) */
+        .timers-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 480px;
+            gap: 10px;
+        }
+        .timer-box {
+            flex: 1;
+            background: #181825;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid transparent;
+            opacity: 0.6;
+        }
+        .timer-box.active-timer {
             border-color: var(--accent);
-            background: #2e4a36;
+            opacity: 1;
+            background: #222236;
+        }
+        .timer-box.low-time {
+            border-color: #ef4444;
+            color: #ef4444;
         }
 
-        /* Satranç Tahtası (Responsive - Her Cihaza Uyumlu) */
         #status-bar {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: bold;
-            padding: 10px 20px;
+            padding: 10px 15px;
             background: #1e1e2e;
             border-radius: 8px;
             width: 100%;
             max-width: 480px;
         }
 
-        #board {
+        /* Satranç Tahtası */
+        .board-grid {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
             width: 100%;
@@ -180,13 +210,18 @@
             align-items: center;
             font-size: clamp(24px, 7vw, 44px);
             cursor: pointer;
+            aspect-ratio: 1 / 1;
             position: relative;
         }
 
-        .light { background-color: var(--light-sq); color: #000; }
-        .dark { background-color: var(--dark-sq); color: #000; }
+        .light { background-color: var(--light-sq); }
+        .dark { background-color: var(--dark-sq); }
         .selected-sq { background-color: #f6f669 !important; }
-        
+        .last-move-sq { background-color: rgba(246, 246, 105, 0.55) !important; }
+        .in-check-sq {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.95) 0%, rgba(185, 28, 28, 0.85) 100%) !important;
+  box-shadow: inset 0 0 14px #fecaca, 0 0 16px rgba(239, 68, 68, 0.9);
+}
         .valid-dot::after {
             content: "";
             width: 28%;
@@ -204,17 +239,97 @@
         .white-piece { color: #ffffff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
         .black-piece { color: #111111; }
 
-        .game-controls {
+        .game-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+        /* OYUN İNCELEMESİ (GAME REVIEW) EKRANI */
+        .review-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .review-board-wrap {
+            flex: 1;
+            min-width: 280px;
+            max-width: 400px;
+        }
+        .review-panel {
+            flex: 1;
+            min-width: 280px;
+            background: #1e1e2e;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .accuracy-cards {
             display: flex;
             gap: 10px;
+            justify-content: space-between;
         }
+        .acc-card {
+            flex: 1;
+            background: #2a2a3d;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .acc-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .summary-badges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            font-size: 0.9rem;
+            background: #2a2a3d;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .move-history-list {
+            max-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 5px;
+        }
+        .move-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #2a2a3d;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border-left: 4px solid transparent;
+        }
+        .move-item:hover, .move-item.active-move {
+            background: #3a3a52;
+        }
+
+        /* Chess.com Hamle Etiket Renkleri */
+        .tag-brilliant { color: #1baca6; border-left-color: #1baca6; font-weight: bold; }
+        .tag-great { color: #5c8bb0; border-left-color: #5c8bb0; font-weight: bold; }
+        .tag-best { color: #96bc4b; border-left-color: #96bc4b; font-weight: bold; }
+        .tag-good { color: #96af8b; border-left-color: #96af8b; }
+        .tag-inaccuracy { color: #f7c631; border-left-color: #f7c631; font-weight: bold; }
+        .tag-mistake { color: #e58f2a; border-left-color: #e58f2a; font-weight: bold; }
+        .tag-blunder { color: #ca3431; border-left-color: #ca3431; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <!-- EN ÜST MENÜ (Kurallar & Taşlar) -->
+    <!-- EN ÜST MENÜ -->
     <header>
-        <h1 onclick="showScreen('main-menu')">♟️ Satranç Arenası</h1>
+        <h1 onclick="goHome()">♟️ Satranç Arenası</h1>
         <div class="top-nav">
             <button class="btn-nav" onclick="showScreen('pieces-screen')">Taşlar Nasıl Oynanır?</button>
             <button class="btn-nav" onclick="showScreen('rules-screen')">Satranç Kuralları</button>
@@ -224,7 +339,7 @@
     <!-- 1. ANA MENÜ -->
     <div id="main-menu" class="screen active">
         <h2>Hoş Geldin!</h2>
-        <p>Aynı cihazdan arkadaşına karşı oyna veya yapay zekaya meydan oku.</p>
+        <p>10 dakikalık klasik maçlarda arkadaşına veya yapay zekaya karşı oyna, maç sonu hamlelerini analiz et!</p>
         <button class="btn-start" onclick="showScreen('mode-screen')">BAŞLA</button>
     </div>
 
@@ -241,7 +356,7 @@
                 <li><strong>♔ Şah:</strong> Her yöne yalnızca 1 kare gidebilir. Oyunun en önemli taşıdır.</li>
             </ul>
         </div>
-        <button class="btn-option" onclick="showScreen('main-menu')">Ana Menüye Dön</button>
+        <button class="btn-option" onclick="goHome()">Ana Menüye Dön</button>
     </div>
 
     <!-- SATRANÇ KURALLARI EKRANI -->
@@ -249,13 +364,13 @@
         <div class="info-content">
             <h2>Temel Satranç Kuralları</h2>
             <ul>
-                <li><strong>Oyunun Amacı:</strong> Rakibin Şahını tehdit etmek (Şah çekmek) ve kaçacak yeri kalmamasını sağlayarak <strong>Şah Mat</strong> yapmaktır.</li>
+                <li><strong>Süre Kuralı:</strong> Her oyuncunun maç boyunca toplam <strong>10 dakikası</strong> vardır. Süresi biten taraf oyunu kaybeder.</li>
+                <li><strong>Oyunun Amacı:</strong> Rakibin Şahını tehdit etmek ve kaçacak yeri kalmamasını sağlayarak <strong>Şah Mat</strong> yapmaktır.</li>
                 <li><strong>Sıra:</strong> Oyuna her zaman <strong>Beyaz</strong> taşlar başlar ve hamleler sırayla yapılır.</li>
                 <li><strong>Piyon Terfisi:</strong> Bir piyon tahtanın en karşı sırasına ulaşırsa otomatik olarak Vezire dönüşür.</li>
-                <li><strong>Şah Çekme:</strong> Şahı tehdit altında olan oyuncu, o hamlede mutlaka şahını kurtarmak zorundadır.</li>
             </ul>
         </div>
-        <button class="btn-option" onclick="showScreen('main-menu')">Ana Menüye Dön</button>
+        <button class="btn-option" onclick="goHome()">Ana Menüye Dön</button>
     </div>
 
     <!-- 2. MOD SEÇİM EKRANI -->
@@ -263,91 +378,134 @@
         <h2>Oyun Modunu Seç</h2>
         <button class="btn-option" onclick="startLocal1v1()">1v1 (Aynı cihaz)</button>
         <button class="btn-option" onclick="showScreen('bot-setup-screen')">Bot ile Oyna</button>
-        <button class="btn-nav" onclick="showScreen('main-menu')">Geri Dön</button>
+        <button class="btn-nav" onclick="goHome()">Geri Dön</button>
     </div>
 
     <!-- 3. BOT AYARLARI EKRANI -->
     <div id="bot-setup-screen" class="screen">
         <h2>Bot Ayarları</h2>
-        
         <div class="settings-group">
             <label>Zorluk Seviyesi Seç:</label>
-            <div class="radio-group" id="difficulty-select">
+            <div class="radio-group">
                 <div class="radio-btn selected" onclick="selectOption('diff', 'easy', this)">Kolay</div>
                 <div class="radio-btn" onclick="selectOption('diff', 'medium', this)">Orta</div>
                 <div class="radio-btn" onclick="selectOption('diff', 'hard', this)">Zor</div>
             </div>
         </div>
-
         <div class="settings-group">
             <label>Senin Rengin (Bot Diğerini Alır):</label>
-            <div class="radio-group" id="color-select">
+            <div class="radio-group">
                 <div class="radio-btn selected" onclick="selectOption('color', 'w', this)">⚪ Beyaz</div>
                 <div class="radio-btn" onclick="selectOption('color', 'b', this)">⚫ Siyah</div>
             </div>
         </div>
-
         <button class="btn-start" onclick="startBotGame()">Oyunu Başlat</button>
         <button class="btn-nav" onclick="showScreen('mode-screen')">Geri Dön</button>
     </div>
 
     <!-- 4. OYUN EKRANI -->
     <div id="game-screen" class="screen">
+        <div class="timers-bar">
+            <div id="timer-w" class="timer-box active-timer"><span>⚪ Beyaz</span> <span id="time-w-text">10:00</span></div>
+            <div id="timer-b" class="timer-box"><span>⚫ Siyah</span> <span id="time-b-text">10:00</span></div>
+        </div>
+
         <div id="status-bar">Sıra: Beyaz</div>
-        <div id="board"></div>
+        <div id="board" class="board-grid"></div>
+
+        <!-- Maç bitince görünecek İnceleme Butonu -->
+        <button id="review-btn" class="btn-review" style="display: none;" onclick="openGameReview()">📊 Oyun İncelemesini Gör</button>
+
         <div class="game-controls">
-            <button class="btn-nav" onclick="resetCurrentGame()">Yeniden Başlat</button>
-            <button class="btn-option" style="width:auto;" onclick="showScreen('main-menu')">Ana Menü</button>
+            <button class="btn-nav" onclick="initGame()">Yeniden Başlat</button>
+            <button class="btn-option" style="width:auto;" onclick="goHome()">Ana Menü</button>
+        </div>
+    </div>
+
+    <!-- 5. OYUN İNCELEMESİ (GAME REVIEW) EKRANI -->
+    <div id="review-screen" class="screen">
+        <h2>📊 Maç Analizi & Oyun İncelemesi</h2>
+        <div class="review-layout">
+            <div class="review-board-wrap">
+                <div id="review-board" class="board-grid"></div>
+                <p id="review-move-desc" style="margin-top: 10px; font-weight: bold; color: #f3f4f6;">Hamle seçerek tahtayı incele</p>
+            </div>
+
+            <div class="review-panel">
+                <div class="accuracy-cards">
+                    <div class="acc-card">
+                        <div>⚪ Beyaz Doğruluk</div>
+                        <div id="acc-w" class="acc-score">%0</div>
+                    </div>
+                    <div class="acc-card">
+                        <div>⚫ Siyah Doğruluk</div>
+                        <div id="acc-b" class="acc-score">%0</div>
+                    </div>
+                </div>
+
+                <div id="review-summary-counts" class="summary-badges"></div>
+
+                <strong>Hamle Geçmişi (Tıkla ve İncele):</strong>
+                <div id="move-history-list" class="move-history-list"></div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="btn-start" style="font-size:1rem; padding:12px 24px;" onclick="initGame()">Yeni Maç Oyna</button>
+            <button class="btn-option" style="width:auto;" onclick="goHome()">Ana Menü</button>
         </div>
     </div>
 
     <script>
-        // Ekran Geçişleri
         function showScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
         }
 
-        // Ayar Değişkenleri
-        let gameMode = '1v1'; // '1v1' veya 'bot'
+        function goHome() {
+            stopTimer();
+            showScreen('main-menu');
+        }
+
+        // Oyun Değişkenleri
+        let gameMode = '1v1';
         let botDifficulty = 'easy';
         let playerColor = 'w';
         let board = [];
         let turn = 'w';
         let selectedSq = null;
         let validMoves = [];
+        let lastMove = null;
         let gameOver = false;
+
+        // Süre Değişkenleri (10 dakika = 600 saniye)
+        let timeW = 600;
+        let timeB = 600;
+        let timerInterval = null;
+
+        // Oyun İncelemesi Kayıt Listesi
+        let moveHistory = [];
 
         const pieceSymbols = {
             'wP': '♙', 'wR': '♖', 'wN': '♘', 'wB': '♗', 'wQ': '♕', 'wK': '♔',
             'bP': '♟', 'bR': '♜', 'bN': '♞', 'bB': '♝', 'bQ': '♛', 'bK': '♚'
         };
-
+        const pieceNamesTR = { 'P': 'Piyon', 'R': 'Kale', 'N': 'At', 'B': 'Fil', 'Q': 'Vezir', 'K': 'Şah' };
         const pieceValues = { 'P': 10, 'N': 30, 'B': 30, 'R': 50, 'Q': 90, 'K': 900 };
+        const colsLetters = ['a','b','c','d','e','f','g','h'];
 
         function selectOption(type, value, element) {
-            const parent = element.parentElement;
-            parent.querySelectorAll('.radio-btn').forEach(btn => btn.classList.remove('selected'));
+            element.parentElement.querySelectorAll('.radio-btn').forEach(btn => btn.classList.remove('selected'));
             element.classList.add('selected');
             if (type === 'diff') botDifficulty = value;
             if (type === 'color') playerColor = value;
         }
 
-        function startLocal1v1() {
-            gameMode = '1v1';
-            initGame();
-        }
-
-        function startBotGame() {
-            gameMode = 'bot';
-            initGame();
-        }
-
-        function resetCurrentGame() {
-            initGame();
-        }
+        function startLocal1v1() { gameMode = '1v1'; initGame(); }
+        function startBotGame() { gameMode = 'bot'; initGame(); }
 
         function initGame() {
+            stopTimer();
             board = [
                 ['bR','bN','bB','bQ','bK','bB','bN','bR'],
                 ['bP','bP','bP','bP','bP','bP','bP','bP'],
@@ -361,14 +519,80 @@
             turn = 'w';
             selectedSq = null;
             validMoves = [];
+            lastMove = null;
             gameOver = false;
+            moveHistory = [];
+
+            // Süreleri 10:00'a sıfırla
+            timeW = 600;
+            timeB = 600;
+            updateTimerDisplay();
+
+            document.getElementById('review-btn').style.display = 'none';
             showScreen('game-screen');
             updateStatus();
-            renderBoard();
+            renderBoard('board', board, true);
+            startTimer();
 
-            // Eğer bot beyazsa ilk hamleyi bot yapsın
             if (gameMode === 'bot' && playerColor === 'b') {
                 setTimeout(makeBotMove, 500);
+            }
+        }
+
+        // 10 Dakikalık Saat Fonksiyonları
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (gameOver) {
+                    stopTimer();
+                    return;
+                }
+                if (turn === 'w') {
+                    timeW--;
+                    if (timeW <= 0) {
+                        timeW = 0;
+                        endGameByTime('w');
+                    }
+                } else {
+                    timeB--;
+                    if (timeB <= 0) {
+                        timeB = 0;
+                        endGameByTime('b');
+                    }
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('time-w-text').innerText = formatTime(timeW);
+            document.getElementById('time-b-text').innerText = formatTime(timeB);
+
+            const boxW = document.getElementById('timer-w');
+            const boxB = document.getElementById('timer-b');
+
+            boxW.classList.toggle('active-timer', turn === 'w' && !gameOver);
+            boxB.classList.toggle('active-timer', turn === 'b' && !gameOver);
+            boxW.classList.toggle('low-time', timeW <= 60);
+            boxB.classList.toggle('low-time', timeB <= 60);
+        }
+
+        function endGameByTime(loserColor) {
+            gameOver = true;
+            stopTimer();
+            const winner = loserColor === 'w' ? 'Siyah' : 'Beyaz';
+            document.getElementById('status-bar').innerText = `⏰ Süre Bitti! ${winner} Kazandı!`;
+            if (moveHistory.length > 0) {
+                document.getElementById('review-btn').style.display = 'inline-block';
             }
         }
 
@@ -384,8 +608,8 @@
             }
         }
 
-        function renderBoard() {
-            const boardEl = document.getElementById('board');
+        function renderBoard(elementId, boardState, interactive, highlightMove = null) {
+            const boardEl = document.getElementById(elementId);
             boardEl.innerHTML = '';
 
             for (let r = 0; r < 8; r++) {
@@ -393,15 +617,23 @@
                     const sq = document.createElement('div');
                     sq.className = `square ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
                     
-                    if (selectedSq && selectedSq.r === r && selectedSq.c === c) {
+                    const activeHighlight = interactive ? lastMove : highlightMove;
+                    if (activeHighlight && ((activeHighlight.fromR === r && activeHighlight.fromC === c) || (activeHighlight.toR === r && activeHighlight.toC === c))) {
+                        sq.classList.add('last-move-sq');
+                    }
+
+                    if (interactive && selectedSq && selectedSq.r === r && selectedSq.c === c) {
                         sq.classList.add('selected-sq');
                     }
 
-                    if (validMoves.some(m => m.r === r && m.c === c)) {
+                    if (interactive && validMoves.some(m => m.r === r && m.c === c)) {
                         sq.classList.add('valid-dot');
                     }
 
-                    const piece = board[r][c];
+                    const piece = boardState[r][c];
+                    if (piece && piece[1] === 'K' && isKingInCheck(boardState, piece[0])) {
+  sq.classList.add('in-check-sq');
+}
                     if (piece) {
                         const span = document.createElement('span');
                         span.className = `piece ${piece[0] === 'w' ? 'white-piece' : 'black-piece'}`;
@@ -409,7 +641,9 @@
                         sq.appendChild(span);
                     }
 
-                    sq.onclick = () => handleSquareClick(r, c);
+                    if (interactive) {
+                        sq.onclick = () => handleSquareClick(r, c);
+                    }
                     boardEl.appendChild(sq);
                 }
             }
@@ -419,53 +653,171 @@
             if (gameOver) return;
             if (gameMode === 'bot' && turn !== playerColor) return;
 
-            // Geçerli bir hamle karesine tıklandıysa taşı oynat
             const move = validMoves.find(m => m.r === r && m.c === c);
             if (move && selectedSq) {
                 executeMove(selectedSq.r, selectedSq.c, r, c);
                 return;
             }
 
-            // Kendi taşını seçme
             const piece = board[r][c];
             if (piece && piece[0] === turn) {
                 selectedSq = { r, c };
-                validMoves = getValidMoves(r, c, board);
+                validMoves = getValidMoves(r, c, board).filter(m => {
+  const copy = board.map(row => [...row]);
+  copy[m.r][m.c] = copy[r][c];
+  copy[r][c] = '';
+  return !isKingInCheck(copy, turn);
+});
             } else {
                 selectedSq = null;
                 validMoves = [];
             }
-            renderBoard();
+            renderBoard('board', board, true);
+        }
+
+        // Yapay Zeka Destekli Derin Değerlendirme (Analiz ve Bot İçin)
+        function getBestScoreForSide(boardState, sideColor) {
+            const moves = getAllMovesForColor(sideColor, boardState);
+            if (moves.length === 0) return evaluateBoard(boardState, sideColor);
+            let best = -Infinity;
+            for (let m of moves) {
+                const copy = boardState.map(row => [...row]);
+                copy[m.toR][m.toC] = copy[m.fromR][m.fromC];
+                copy[m.fromR][m.fromC] = '';
+                const sc = evaluateBoard(copy, sideColor);
+                if (sc > best) best = sc;
+            }
+            return best;
+        }
+
+        function classifyMove(evalDiff, capturedPiece, movingPiece) {
+            // evalDiff: Oyuncunun yaptığı hamlenin en iyi hamleye göre puan farkı
+            if (evalDiff >= 15 && movingPiece[1] !== 'P' && !capturedPiece) {
+                return { label: '‼️ Zekice', css: 'tag-brilliant', acc: 100 };
+            }
+            if (evalDiff >= 5) {
+                return { label: '❗ Harika', css: 'tag-great', acc: 98 };
+            }
+            if (evalDiff >= -4) {
+                return { label: '⭐ En İyi', css: 'tag-best', acc: 95 };
+            }
+            if (evalDiff >= -14) {
+                return { label: '👍 İyi', css: 'tag-good', acc: 82 };
+            }
+            if (evalDiff >= -29) {
+                return { label: '?! Hatalı', css: 'tag-inaccuracy', acc: 55 };
+            }
+            if (evalDiff >= -55) {
+                return { label: '? Hata', css: 'tag-mistake', acc: 30 };
+            }
+            return { label: '?? Büyük Hata', css: 'tag-blunder', acc: 5 };
         }
 
         function executeMove(fromR, fromC, toR, toC) {
             const movingPiece = board[fromR][fromC];
             const targetPiece = board[toR][toC];
+            const moverColor = turn;
+            const oppColor = moverColor === 'w' ? 'b' : 'w';
 
+            // Hamle öncesi en iyi mümkün skoru hesapla
+            const bestPossibleBefore = getBestScoreForSide(board, moverColor);
+
+            // Hamleyi uygula
             board[toR][toC] = movingPiece;
             board[fromR][fromC] = '';
 
-            // Piyon Terfisi (Son sıraya ulaşınca Vezir olur)
             if (movingPiece === 'wP' && toR === 0) board[toR][toC] = 'wQ';
             if (movingPiece === 'bP' && toR === 7) board[toR][toC] = 'bQ';
 
+            // Rakibin en iyi cevabından sonraki pozisyon puanı
+            const oppBestReply = getBestScoreForSide(board, oppColor);
+            const actualAfterScore = -oppBestReply;
+            const evalDiff = actualAfterScore - bestPossibleBefore;
+
+            const rating = classifyMove(evalDiff, targetPiece, movingPiece);
+            const notation = `${pieceSymbols[movingPiece]} ${pieceNamesTR[movingPiece[1]]} → ${colsLetters[toC]}${8 - toR}${targetPiece ? ' (x' + pieceNamesTR[targetPiece[1]] + ')' : ''}`;
+
+            moveHistory.push({
+                moveNumber: moveHistory.length + 1,
+                color: moverColor,
+                notation: notation,
+                rating: rating,
+                boardSnapshot: board.map(r => [...r]),
+                moveCoords: { fromR, fromC, toR, toC }
+            });
+
+            lastMove = { fromR, fromC, toR, toC };
             selectedSq = null;
             validMoves = [];
 
-            // Şah yenildiyse oyunu bitir
             if (targetPiece && targetPiece[1] === 'K') {
                 gameOver = true;
-                renderBoard();
-                document.getElementById('status-bar').innerText = `🏆 Oyun Bitti! ${turn === 'w' ? 'Beyaz' : 'Siyah'} Kazandı!`;
+                stopTimer();
+                updateTimerDisplay();
+                renderBoard('board', board, true);
+                document.getElementById('status-bar').innerText = `🏆 Oyun Bitti! ${moverColor === 'w' ? 'Beyaz' : 'Siyah'} Kazandı!`;
+                document.getElementById('review-btn').style.display = 'inline-block';
                 return;
             }
 
-            turn = turn === 'w' ? 'b' : 'w';
+            turn = oppColor;
             updateStatus();
-            renderBoard();
+            updateTimerDisplay();
+            renderBoard('board', board, true);
 
             if (!gameOver && gameMode === 'bot' && turn !== playerColor) {
-                setTimeout(makeBotMove, 400);
+                setTimeout(makeBotMove, 450);
+            }
+        }
+
+        // OYUN İNCELEMESİ EKRANINI DOLDURMA
+        function openGameReview() {
+            showScreen('review-screen');
+
+            let wAccSum = 0, wCount = 0;
+            let bAccSum = 0, bCount = 0;
+            const counts = {
+                '‼️ Zekice': 0, '❗ Harika': 0, '⭐ En İyi': 0,
+                '👍 İyi': 0, '?! Hatalı': 0, '? Hata': 0, '?? Büyük Hata': 0
+            };
+
+            const listEl = document.getElementById('move-history-list');
+            listEl.innerHTML = '';
+
+            moveHistory.forEach((item, idx) => {
+                if (item.color === 'w') { wAccSum += item.rating.acc; wCount++; }
+                else { bAccSum += item.rating.acc; bCount++; }
+
+                counts[item.rating.label]++;
+
+                const row = document.createElement('div');
+                row.className = `move-item ${item.rating.css}`;
+                row.innerHTML = `
+                    <span><strong>${item.moveNumber}.</strong> ${item.color === 'w' ? '⚪' : '⚫'} ${item.notation}</span>
+                    <span>${item.rating.label}</span>
+                `;
+                row.onclick = () => {
+                    document.querySelectorAll('.move-item').forEach(el => el.classList.remove('active-move'));
+                    row.classList.add('active-move');
+                    renderBoard('review-board', item.boardSnapshot, false, item.moveCoords);
+                    document.getElementById('review-move-desc').innerText = `${item.moveNumber}. Hamle (${item.color === 'w' ? 'Beyaz' : 'Siyah'}): ${item.notation} — ${item.rating.label}`;
+                };
+                listEl.appendChild(row);
+            });
+
+            document.getElementById('acc-w').innerText = wCount ? `%${Math.round(wAccSum / wCount)}` : '%0';
+            document.getElementById('acc-b').innerText = bCount ? `%${Math.round(bAccSum / bCount)}` : '%0';
+
+            const summaryEl = document.getElementById('review-summary-counts');
+            summaryEl.innerHTML = Object.entries(counts)
+                .map(([label, num]) => `<div>${label}: <strong>${num}</strong></div>`)
+                .join('');
+
+            // Son hamleyi varsayılan olarak göster
+            if (moveHistory.length > 0) {
+                const last = moveHistory[moveHistory.length - 1];
+                renderBoard('review-board', last.boardSnapshot, false, last.moveCoords);
+                document.getElementById('review-move-desc').innerText = `Son Hamle: ${last.notation} — ${last.rating.label}`;
             }
         }
 
@@ -480,13 +832,8 @@
             const addIfValid = (nr, nc) => {
                 if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
                 const target = currentBoard[nr][nc];
-                if (!target) {
-                    moves.push({ r: nr, c: nc });
-                    return true;
-                } else if (target[0] !== color) {
-                    moves.push({ r: nr, c: nc });
-                    return false;
-                }
+                if (!target) { moves.push({ r: nr, c: nc }); return true; }
+                else if (target[0] !== color) { moves.push({ r: nr, c: nc }); return false; }
                 return false;
             };
 
@@ -495,9 +842,7 @@
                 const startRow = color === 'w' ? 6 : 1;
                 if (r + dir >= 0 && r + dir <= 7 && !currentBoard[r + dir][c]) {
                     moves.push({ r: r + dir, c });
-                    if (r === startRow && !currentBoard[r + 2 * dir][c]) {
-                        moves.push({ r: r + 2 * dir, c });
-                    }
+                    if (r === startRow && !currentBoard[r + 2 * dir][c]) moves.push({ r: r + 2 * dir, c });
                 }
                 [-1, 1].forEach(dc => {
                     if (r + dir >= 0 && r + dir <= 7 && c + dc >= 0 && c + dc <= 7) {
@@ -506,35 +851,52 @@
                     }
                 });
             }
-
             if (type === 'R' || type === 'Q') {
                 [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
                     let nr = r + dr, nc = c + dc;
                     while (addIfValid(nr, nc)) { nr += dr; nc += dc; }
                 });
             }
-
             if (type === 'B' || type === 'Q') {
                 [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => {
                     let nr = r + dr, nc = c + dc;
                     while (addIfValid(nr, nc)) { nr += dr; nc += dc; }
                 });
             }
-
             if (type === 'N') {
-                [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr, dc]) => {
-                    addIfValid(r + dr, c + dc);
-                });
+                [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr, dc]) => addIfValid(r + dr, c + dc));
             }
-
             if (type === 'K') {
-                [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => {
-                    addIfValid(r + dr, c + dc);
-                });
+                [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => addIfValid(r + dr, c + dc));
             }
-
             return moves;
         }
+        function isKingInCheck(boardToCheck, targetColor) {
+  let kingPos = null;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = boardToCheck[r][c];
+      if (p && p[0] === targetColor && p[1] === 'K') {
+        kingPos = { r, c };
+      }
+    }
+  }
+  if (!kingPos) return false;
+
+  const enemyColor = targetColor === 'w' ? 'b' : 'w';
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = boardToCheck[r][c];
+      if (p && p[0] === enemyColor) {
+        const attacks = getValidMoves(r, c, boardToCheck);
+        if (attacks.some(m => m.r === kingPos.r && m.c === kingPos.c)) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
 
         // Yapay Zeka (Bot) Mantığı
         function getAllMovesForColor(color, currentBoard) {
@@ -542,8 +904,7 @@
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
                     if (currentBoard[r][c] && currentBoard[r][c][0] === color) {
-                        const moves = getValidMoves(r, c, currentBoard);
-                        moves.forEach(m => allMoves.push({ fromR: r, fromC: c, toR: m.r, toC: m.c }));
+                        getValidMoves(r, c, currentBoard).forEach(m => allMoves.push({ fromR: r, fromC: c, toR: m.r, toC: m.c }));
                     }
                 }
             }
@@ -557,7 +918,6 @@
                     const p = currentBoard[r][c];
                     if (p) {
                         const val = pieceValues[p[1]] || 0;
-                        // Merkeze yakınlık bonusu
                         const centerBonus = (3.5 - Math.abs(3.5 - r)) + (3.5 - Math.abs(3.5 - c));
                         score += p[0] === botColor ? (val + centerBonus) : -(val + centerBonus);
                     }
@@ -573,36 +933,25 @@
             if (allMoves.length === 0) return;
 
             let chosenMove;
-
             if (botDifficulty === 'easy') {
-                // KOLAY: Rastgele hamle yapar
                 chosenMove = allMoves[Math.floor(Math.random() * allMoves.length)];
-            } 
-            else if (botDifficulty === 'medium') {
-                // ORTA: 1 hamle ilerisini değerlendirir (taş yemeye odaklanır)
-                let bestScore = -Infinity;
-                allMoves.sort(() => Math.random() - 0.5); // Eşit puanlı hamlelerde çeşitlilik
-                for (let m of allMoves) {
-                    const copy = board.map(row => [...row]);
-                    copy[m.toR][m.toC] = copy[m.fromR][m.fromC];
-                    copy[m.fromR][m.fromC] = '';
-                    const score = evaluateBoard(copy, botColor);
-                    if (score > bestScore) {
-                        bestScore = score;
-                        chosenMove = m;
-                    }
-                }
-            } 
-            else {
-                // ZOR: 2 hamle ilerisini (Minimax) hesaplar, rakibin cevabını öngörür
+            } else if (botDifficulty === 'medium') {
                 let bestScore = -Infinity;
                 allMoves.sort(() => Math.random() - 0.5);
                 for (let m of allMoves) {
                     const copy = board.map(row => [...row]);
                     copy[m.toR][m.toC] = copy[m.fromR][m.fromC];
                     copy[m.fromR][m.fromC] = '';
-
-                    // Rakibin en iyi cevabını bul
+                    const score = evaluateBoard(copy, botColor);
+                    if (score > bestScore) { bestScore = score; chosenMove = m; }
+                }
+            } else {
+                let bestScore = -Infinity;
+                allMoves.sort(() => Math.random() - 0.5);
+                for (let m of allMoves) {
+                    const copy = board.map(row => [...row]);
+                    copy[m.toR][m.toC] = copy[m.fromR][m.fromC];
+                    copy[m.fromR][m.fromC] = '';
                     const oppMoves = getAllMovesForColor(playerColor, copy);
                     let worstReplyScore = Infinity;
                     for (let om of oppMoves) {
@@ -612,18 +961,12 @@
                         const s = evaluateBoard(copy2, botColor);
                         if (s < worstReplyScore) worstReplyScore = s;
                     }
-
-                    if (worstReplyScore > bestScore) {
-                        bestScore = worstReplyScore;
-                        chosenMove = m;
-                    }
+                    if (worstReplyScore > bestScore) { bestScore = worstReplyScore; chosenMove = m; }
                 }
             }
 
-            if (chosenMove) {
-                executeMove(chosenMove.fromR, chosenMove.fromC, chosenMove.toR, chosenMove.toC);
-            }
+            if (chosenMove) executeMove(chosenMove.fromR, chosenMove.fromC, chosenMove.toR, chosenMove.toC);
         }
     </script>
 </body>
-</html> 
+</html>
